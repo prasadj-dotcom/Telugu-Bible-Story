@@ -1,0 +1,423 @@
+# The Good Shepherd - Video Production Information
+
+## Story Overview
+- **Bible Story**: The Good Shepherd
+- **Key Scripture**: John 10:11
+- **Total Video Duration**: 45s + 8s HHBC intro = 53s
+- **Format**: 9:16 vertical (1080x1920 pixels), 30fps, MP4 H.264
+- **Language**: Telugu narration with on-screen Telugu text
+- **Voice**: Prasad voice sample (prasad_voice.mp3, 34.389s duration)
+
+## Scene Breakdown
+
+### Scene 1: Watch at night
+- **Duration**: 10 seconds
+- **Telugu Text**: Night watch with the flock
+- **Color Palette**: scene1 (#ffecd2)
+- **Description**: Shepherd watching flock at night, starry sky, background in #ffecd2 palette
+
+## Production Workflow
+
+### 1. Character Design
+- Create Teluvian-style cartoon characters matching the story
+- Noah: Noah, family members, animals (pairs)
+- Jonah: Jonah, sailors, whale/large fish
+- Good Shepherd: Shepherd, flock, wolf, lamb
+
+### 2. Background Assets
+- Simplified biblical locations for each scene
+- Warm color palette backgrounds:
+  - Scene 1: #ffecd2 (light pink/orange)
+  - Scene 2: #fcb69f (peach)
+  - Scene 3: #ff8c42 (orange)
+  - Scene 4: #e53935 (deep red)
+- Night sky, stormy sea, ark structure, whale belly, pastoral landscapes
+
+### 3. Storyboard & Animation Planning
+- Plan character positioning and action per scene
+- Sequential scene timing as specified above
+- Smooth 2D vector animation movements
+
+### 4. Animation Production (requires After Effects, Blender, or Canva)
+- **Scene 1**: Character gestures, establishing shot, background action
+- **Scene 2**: Particle effects for storm, wave motion, lightning effects
+- **Scene 3**: Animal/whale movement, water effects, swallowing animation
+- **Scene 4**: Light effects for prayer/rainbow, character facial expressions
+
+### 5. Telugu Narration
+- Record using Prasad voice sample
+- Clear enunciation, natural Telugu language
+- Pacing matches scene durations
+- Key Scripture verses integrated naturally
+
+### 6. On-Screen Text (Telugu)
+- Font: Noto Sans Telugu, size 60 for mobile viewing
+- Position: Bottom center
+- Max 2-3 lines per scene
+- Key phrases in Telugu, simple sentences
+- Timed to appear with each scene
+
+### 7. HHBC Branding
+- **Introduction** (first 8s): HHBC logo fade-in/fade-out
+  - Logo: D:/YouTube Project/HHBC Channel/Youtube Shot Videos/Reference/HHBC Logo.png
+  - Scaled to ~200px width
+  - Bottom-right position
+  - 15% opacity for watermark style
+
+- **Watermark** (throughout video): HHBC logo in bottom-right
+  - 15% opacity
+  - 200px scaled
+  - Always visible but not obtrusive
+
+### 8. Final Export
+- Format: MP4 (1080x1920, 30fps, H.264 audio AAC)
+- Total duration: 53s (including 8s intro)
+- Output filename: good-shepherd_watermarked_final.mp4
+
+## Recommended Tools for Animation Production
+
+### After Effects workflow:
+1. Import storyboard specs and color palette
+2. Create character layers and rigging
+3. Build scene compositions with background colors
+4. Add animation for character movements
+5. Apply particle effects for storm/water
+6. Add lighting effects for prayer/rainbow scenes
+7. Layer Telugu text at appropriate times
+8. Export with HHBC intro and watermark
+
+### Blender workflow:
+1. Create 2D vector assets in Grease Pencil
+2. Build scene compositions with shader-based colors
+3. Animate character actions per scene
+4. Add background simulations (water, storm, light)
+5. Composite Telugu text as overlay
+6. Export with HHBC branding
+
+### Canva workflow:
+1. Use custom dimensions (1080x1920)
+2. Apply warm color palette backgrounds
+3. Add animated character elements (limited but usable)
+4. Layer text and narration
+5. Export with logo overlay
+
+## Reference Assets
+- Prasad voice: `prasad_voice.mp3` (34.389s, converted from M4A)
+- HHBC Logo: `HHBC Logo.png` (Reference folder)
+- Noto Sans Telugu font
+- Color palette: #ffecd2, #fcb69f, #ff8c42, #e53935
+- Script specs: noah_script.md, jonah_script.md, good-shepherd_script.md
+
+## Output Files Generated
+- `good-shepherd_animation_spec.md` - Detailed scene specifications
+- `good-shepherd_video_info.txt` - This file
+- `good-shepherd_watermarked_final.mp4` - Final exported video (requires animation production)
+
+### Scene 2: Protect from wolf
+- **Duration**: 12 seconds
+- **Telugu Text**: Wolf approaches the flock
+- **Color Palette**: scene2 (#fcb69f)
+- **Description**: Shepherd defending flock, wolf silhouette, sheep protection, background in #fcb69f palette
+
+## Production Workflow
+
+### 1. Character Design
+- Create Teluvian-style cartoon characters matching the story
+- Noah: Noah, family members, animals (pairs)
+- Jonah: Jonah, sailors, whale/large fish
+- Good Shepherd: Shepherd, flock, wolf, lamb
+
+### 2. Background Assets
+- Simplified biblical locations for each scene
+- Warm color palette backgrounds:
+  - Scene 1: #ffecd2 (light pink/orange)
+  - Scene 2: #fcb69f (peach)
+  - Scene 3: #ff8c42 (orange)
+  - Scene 4: #e53935 (deep red)
+- Night sky, stormy sea, ark structure, whale belly, pastoral landscapes
+
+### 3. Storyboard & Animation Planning
+- Plan character positioning and action per scene
+- Sequential scene timing as specified above
+- Smooth 2D vector animation movements
+
+### 4. Animation Production (requires After Effects, Blender, or Canva)
+- **Scene 1**: Character gestures, establishing shot, background action
+- **Scene 2**: Particle effects for storm, wave motion, lightning effects
+- **Scene 3**: Animal/whale movement, water effects, swallowing animation
+- **Scene 4**: Light effects for prayer/rainbow, character facial expressions
+
+### 5. Telugu Narration
+- Record using Prasad voice sample
+- Clear enunciation, natural Telugu language
+- Pacing matches scene durations
+- Key Scripture verses integrated naturally
+
+### 6. On-Screen Text (Telugu)
+- Font: Noto Sans Telugu, size 60 for mobile viewing
+- Position: Bottom center
+- Max 2-3 lines per scene
+- Key phrases in Telugu, simple sentences
+- Timed to appear with each scene
+
+### 7. HHBC Branding
+- **Introduction** (first 8s): HHBC logo fade-in/fade-out
+  - Logo: D:/YouTube Project/HHBC Channel/Youtube Shot Videos/Reference/HHBC Logo.png
+  - Scaled to ~200px width
+  - Bottom-right position
+  - 15% opacity for watermark style
+
+- **Watermark** (throughout video): HHBC logo in bottom-right
+  - 15% opacity
+  - 200px scaled
+  - Always visible but not obtrusive
+
+### 8. Final Export
+- Format: MP4 (1080x1920, 30fps, H.264 audio AAC)
+- Total duration: 53s (including 8s intro)
+- Output filename: good-shepherd_watermarked_final.mp4
+
+## Recommended Tools for Animation Production
+
+### After Effects workflow:
+1. Import storyboard specs and color palette
+2. Create character layers and rigging
+3. Build scene compositions with background colors
+4. Add animation for character movements
+5. Apply particle effects for storm/water
+6. Add lighting effects for prayer/rainbow scenes
+7. Layer Telugu text at appropriate times
+8. Export with HHBC intro and watermark
+
+### Blender workflow:
+1. Create 2D vector assets in Grease Pencil
+2. Build scene compositions with shader-based colors
+3. Animate character actions per scene
+4. Add background simulations (water, storm, light)
+5. Composite Telugu text as overlay
+6. Export with HHBC branding
+
+### Canva workflow:
+1. Use custom dimensions (1080x1920)
+2. Apply warm color palette backgrounds
+3. Add animated character elements (limited but usable)
+4. Layer text and narration
+5. Export with logo overlay
+
+## Reference Assets
+- Prasad voice: `prasad_voice.mp3` (34.389s, converted from M4A)
+- HHBC Logo: `HHBC Logo.png` (Reference folder)
+- Noto Sans Telugu font
+- Color palette: #ffecd2, #fcb69f, #ff8c42, #e53935
+- Script specs: noah_script.md, jonah_script.md, good-shepherd_script.md
+
+## Output Files Generated
+- `good-shepherd_animation_spec.md` - Detailed scene specifications
+- `good-shepherd_video_info.txt` - This file
+- `good-shepherd_watermarked_final.mp4` - Final exported video (requires animation production)
+
+### Scene 3: Carry lamb
+- **Duration**: 13 seconds
+- **Telugu Text**: Carrying the lamb home
+- **Color Palette**: scene3 (#ff8c42)
+- **Description**: Shepherd with lamb on shoulders, gentle walk, following sheep, background in #ff8c42 palette
+
+## Production Workflow
+
+### 1. Character Design
+- Create Teluvian-style cartoon characters matching the story
+- Noah: Noah, family members, animals (pairs)
+- Jonah: Jonah, sailors, whale/large fish
+- Good Shepherd: Shepherd, flock, wolf, lamb
+
+### 2. Background Assets
+- Simplified biblical locations for each scene
+- Warm color palette backgrounds:
+  - Scene 1: #ffecd2 (light pink/orange)
+  - Scene 2: #fcb69f (peach)
+  - Scene 3: #ff8c42 (orange)
+  - Scene 4: #e53935 (deep red)
+- Night sky, stormy sea, ark structure, whale belly, pastoral landscapes
+
+### 3. Storyboard & Animation Planning
+- Plan character positioning and action per scene
+- Sequential scene timing as specified above
+- Smooth 2D vector animation movements
+
+### 4. Animation Production (requires After Effects, Blender, or Canva)
+- **Scene 1**: Character gestures, establishing shot, background action
+- **Scene 2**: Particle effects for storm, wave motion, lightning effects
+- **Scene 3**: Animal/whale movement, water effects, swallowing animation
+- **Scene 4**: Light effects for prayer/rainbow, character facial expressions
+
+### 5. Telugu Narration
+- Record using Prasad voice sample
+- Clear enunciation, natural Telugu language
+- Pacing matches scene durations
+- Key Scripture verses integrated naturally
+
+### 6. On-Screen Text (Telugu)
+- Font: Noto Sans Telugu, size 60 for mobile viewing
+- Position: Bottom center
+- Max 2-3 lines per scene
+- Key phrases in Telugu, simple sentences
+- Timed to appear with each scene
+
+### 7. HHBC Branding
+- **Introduction** (first 8s): HHBC logo fade-in/fade-out
+  - Logo: D:/YouTube Project/HHBC Channel/Youtube Shot Videos/Reference/HHBC Logo.png
+  - Scaled to ~200px width
+  - Bottom-right position
+  - 15% opacity for watermark style
+
+- **Watermark** (throughout video): HHBC logo in bottom-right
+  - 15% opacity
+  - 200px scaled
+  - Always visible but not obtrusive
+
+### 8. Final Export
+- Format: MP4 (1080x1920, 30fps, H.264 audio AAC)
+- Total duration: 53s (including 8s intro)
+- Output filename: good-shepherd_watermarked_final.mp4
+
+## Recommended Tools for Animation Production
+
+### After Effects workflow:
+1. Import storyboard specs and color palette
+2. Create character layers and rigging
+3. Build scene compositions with background colors
+4. Add animation for character movements
+5. Apply particle effects for storm/water
+6. Add lighting effects for prayer/rainbow scenes
+7. Layer Telugu text at appropriate times
+8. Export with HHBC intro and watermark
+
+### Blender workflow:
+1. Create 2D vector assets in Grease Pencil
+2. Build scene compositions with shader-based colors
+3. Animate character actions per scene
+4. Add background simulations (water, storm, light)
+5. Composite Telugu text as overlay
+6. Export with HHBC branding
+
+### Canva workflow:
+1. Use custom dimensions (1080x1920)
+2. Apply warm color palette backgrounds
+3. Add animated character elements (limited but usable)
+4. Layer text and narration
+5. Export with logo overlay
+
+## Reference Assets
+- Prasad voice: `prasad_voice.mp3` (34.389s, converted from M4A)
+- HHBC Logo: `HHBC Logo.png` (Reference folder)
+- Noto Sans Telugu font
+- Color palette: #ffecd2, #fcb69f, #ff8c42, #e53935
+- Script specs: noah_script.md, jonah_script.md, good-shepherd_script.md
+
+## Output Files Generated
+- `good-shepherd_animation_spec.md` - Detailed scene specifications
+- `good-shepherd_video_info.txt` - This file
+- `good-shepherd_watermarked_final.mp4` - Final exported video (requires animation production)
+
+### Scene 4: Lead to pastures
+- **Duration**: 10 seconds
+- **Telugu Text**: Leading to pleasant pastures
+- **Color Palette**: scene4 (#e53935)
+- **Description**: Shepherd leading flock, green pastures, content expressions, background in #e53935 palette
+
+## Production Workflow
+
+### 1. Character Design
+- Create Teluvian-style cartoon characters matching the story
+- Noah: Noah, family members, animals (pairs)
+- Jonah: Jonah, sailors, whale/large fish
+- Good Shepherd: Shepherd, flock, wolf, lamb
+
+### 2. Background Assets
+- Simplified biblical locations for each scene
+- Warm color palette backgrounds:
+  - Scene 1: #ffecd2 (light pink/orange)
+  - Scene 2: #fcb69f (peach)
+  - Scene 3: #ff8c42 (orange)
+  - Scene 4: #e53935 (deep red)
+- Night sky, stormy sea, ark structure, whale belly, pastoral landscapes
+
+### 3. Storyboard & Animation Planning
+- Plan character positioning and action per scene
+- Sequential scene timing as specified above
+- Smooth 2D vector animation movements
+
+### 4. Animation Production (requires After Effects, Blender, or Canva)
+- **Scene 1**: Character gestures, establishing shot, background action
+- **Scene 2**: Particle effects for storm, wave motion, lightning effects
+- **Scene 3**: Animal/whale movement, water effects, swallowing animation
+- **Scene 4**: Light effects for prayer/rainbow, character facial expressions
+
+### 5. Telugu Narration
+- Record using Prasad voice sample
+- Clear enunciation, natural Telugu language
+- Pacing matches scene durations
+- Key Scripture verses integrated naturally
+
+### 6. On-Screen Text (Telugu)
+- Font: Noto Sans Telugu, size 60 for mobile viewing
+- Position: Bottom center
+- Max 2-3 lines per scene
+- Key phrases in Telugu, simple sentences
+- Timed to appear with each scene
+
+### 7. HHBC Branding
+- **Introduction** (first 8s): HHBC logo fade-in/fade-out
+  - Logo: D:/YouTube Project/HHBC Channel/Youtube Shot Videos/Reference/HHBC Logo.png
+  - Scaled to ~200px width
+  - Bottom-right position
+  - 15% opacity for watermark style
+
+- **Watermark** (throughout video): HHBC logo in bottom-right
+  - 15% opacity
+  - 200px scaled
+  - Always visible but not obtrusive
+
+### 8. Final Export
+- Format: MP4 (1080x1920, 30fps, H.264 audio AAC)
+- Total duration: 53s (including 8s intro)
+- Output filename: good-shepherd_watermarked_final.mp4
+
+## Recommended Tools for Animation Production
+
+### After Effects workflow:
+1. Import storyboard specs and color palette
+2. Create character layers and rigging
+3. Build scene compositions with background colors
+4. Add animation for character movements
+5. Apply particle effects for storm/water
+6. Add lighting effects for prayer/rainbow scenes
+7. Layer Telugu text at appropriate times
+8. Export with HHBC intro and watermark
+
+### Blender workflow:
+1. Create 2D vector assets in Grease Pencil
+2. Build scene compositions with shader-based colors
+3. Animate character actions per scene
+4. Add background simulations (water, storm, light)
+5. Composite Telugu text as overlay
+6. Export with HHBC branding
+
+### Canva workflow:
+1. Use custom dimensions (1080x1920)
+2. Apply warm color palette backgrounds
+3. Add animated character elements (limited but usable)
+4. Layer text and narration
+5. Export with logo overlay
+
+## Reference Assets
+- Prasad voice: `prasad_voice.mp3` (34.389s, converted from M4A)
+- HHBC Logo: `HHBC Logo.png` (Reference folder)
+- Noto Sans Telugu font
+- Color palette: #ffecd2, #fcb69f, #ff8c42, #e53935
+- Script specs: noah_script.md, jonah_script.md, good-shepherd_script.md
+
+## Output Files Generated
+- `good-shepherd_animation_spec.md` - Detailed scene specifications
+- `good-shepherd_video_info.txt` - This file
+- `good-shepherd_watermarked_final.mp4` - Final exported video (requires animation production)

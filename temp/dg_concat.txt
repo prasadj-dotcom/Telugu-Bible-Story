@@ -1,0 +1,3 @@
+file 'D:\YouTube Project\HHBC Channel\Youtube Shot Videos\Output\raw_animation\dg_shot1_subtitled.mp4'
+file 'D:\YouTube Project\HHBC Channel\Youtube Shot Videos\Output\raw_animation\dg_shot2_subtitled.mp4'
+file 'D:\YouTube Project\HHBC Channel\Youtube Shot Videos\Output\raw_animation\dg_shot3_subtitled.mp4'

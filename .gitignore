@@ -1,0 +1,45 @@
+# Generated output files
+*.mp4
+*.mp3
+*.wav
+*.m4a
+*.srt
+*.txt
+
+# Temp directories
+temp/
+tmp_subs/
+
+# Test files
+test_*
+_*
+
+# Combined/concert outputs
+combined.mp4
+
+# Large reference files
+prodigal-son-reference.mp4
+
+# Intro files
+intro_8s.mp4
+intro_video.mp4
+intro_main_audio.mp3
+
+# Narration audio (keep source text only)
+audio/chunks/*
+subtitles/*
+
+# Pre-existing final outputs (generated per-run)
+dg_watermarked_final.mp4
+dg_test_final.mp4
+
+# Per-story outputs
+good-shepherd_animated_final*.mp4
+good-shepherd_watermarked*.mp4
+good-shepherd_narration*.mp3
+jonah_animated_final*.mp4
+jonah_watermarked*.mp4
+jonah_narration*.mp3
+noah_animated_final*.mp4
+noah_watermarked*.mp4
+noah_narration*.mp3
