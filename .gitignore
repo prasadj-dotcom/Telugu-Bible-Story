@@ -1,4 +1,4 @@
-# Generated output files
+# Generated output files (exclude from version control)
 *.mp4
 *.mp3
 *.wav
@@ -9,6 +9,7 @@
 # Temp directories
 temp/
 tmp_subs/
+.cache/
 
 # Test files
 test_*
@@ -25,7 +26,7 @@ intro_8s.mp4
 intro_video.mp4
 intro_main_audio.mp3
 
-# Narration audio (keep source text only)
+# Narration audio (keep source text only; generated chunks excluded)
 audio/chunks/*
 subtitles/*
 
@@ -43,3 +44,17 @@ jonah_narration*.mp3
 noah_animated_final*.mp4
 noah_watermarked*.mp4
 noah_narration*.mp3
+
+# Claude Code settings and memory (exclude sensitive/config data)
+.claude/
+.settings.local.json
+
+# API keys and credentials
+*.env
+secrets/
+api_keys/
+
+# Exclude generated animation outputs per story pattern
+*.animated_final*.mp4
+*.watermarked*.mp4
+*.narration*.mp3

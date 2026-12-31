@@ -1,0 +1,24 @@
+{
+  "characters": {
+    "david": {
+      "visual_appearance": {
+        "hair": "dark brown, shoulder-length",
+        "clothing": "simple tunic, sandals",
+        "features": "youthful face, shepherd's build"
+      },
+      "character_prompts": "David, young shepherd boy, determined expression, holding a sling, gentle demeanor, warm skin tone, realistic 2D storybook style"
+    },
+    "goliath": {
+      "visual_appearance": {
+        "height": "over 9 feet",
+        "armor": "bronze scale mail, heavy helmet",
+        "features": "intimidating stature, fierce expression, muscular build"
+      },
+      "character_prompts": "Goliath, Philistine giant, towering height, bronze armor, menacing gaze, powerful physique, realistic 2D storybook style"
+    }
+  },
+  "metadata": {
+    "generated_by": "phase_08.py fallback",
+    "generation_date": "2026-12-29"
+  }
+}

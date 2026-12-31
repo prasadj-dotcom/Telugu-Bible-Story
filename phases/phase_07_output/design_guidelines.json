@@ -1,0 +1,45 @@
+{
+  "character_consistency": {
+    "maintain_across_scenes": true,
+    "visual_reference_sheet": "C:\\Users\\prasa\\BibleAnimationStudio\\phases\\phase_07_output\\visual_reference_sheet.png",
+    "prompt_includes": "character_design.json fields",
+    "avoid_exact_reproduction": true,
+    "model_reference_system": "maintain key traits, vary pose/expression"
+  },
+  "visual_style": {
+    "primary": "2D animated storybook style",
+    "aspect_ratio": "16:9",
+    "resolution": "1920x1080",
+    "color_palette": {
+      "david": "warm browns, natural tones, golden light",
+      "goliath": "muted bronzes, armor greys, deep shadows",
+      "samuel": "warm earth tones, sacred gold accents"
+    },
+    "frame_rate": "30 fps",
+    "lighting": "soft directional, divine highlight accents",
+    "avoid": "photorealistic, reference footage reproduction"
+  },
+  "voice_directives": {
+    "narration": {
+      "language": "Telugu",
+      "voice_id": "6383a735",
+      "personality": "narrator",
+      "speed": "1.0",
+      "clear_enunciation": true
+    },
+    "character_voices": {
+      "david": "warm, sincere, moderate pace",
+      "goliath": "deep, resonant, deliberate",
+      "samuel": "reverent, steady, authoritative gentle"
+    }
+  },
+  "biblical_integrity": {
+    "source_reference": "1 Samuel 16:1 - 17:58",
+    "key_themes": [
+      "faith over fear",
+      "divine perspective",
+      "God's surprising choices"
+    ],
+    "avoid": "misrepresentation of biblical text, theological distortion"
+  }
+}

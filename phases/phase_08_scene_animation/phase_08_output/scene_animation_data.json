@@ -1,0 +1,72 @@
+{
+  "composition_id": "david-and-goliath",
+  "scenes": [
+    {
+      "character": "david",
+      "visual_appearance": {
+        "hair": "dark brown, shoulder-length",
+        "clothing": "simple tunic, sandals",
+        "features": "youthful face, shepherd's build"
+      },
+      "prompts": "David, young shepherd boy, determined expression, holding a sling, gentle demeanor, warm skin tone, realistic 2D storybook style",
+      "animation_timeline": {
+        "root_paused": true,
+        "scenes": [
+          {
+            "name": "david-intro",
+            "data_start": 0,
+            "data_duration": 120,
+            "action": "character_introduction"
+          }
+        ]
+      },
+      "data_attributes": {
+        "data-start": 0,
+        "data-duration": 120,
+        "class": "clip"
+      }
+    },
+    {
+      "character": "goliath",
+      "visual_appearance": {
+        "height": "over 9 feet",
+        "armor": "bronze scale mail, heavy helmet",
+        "features": "intimidating stature, fierce expression, muscular build"
+      },
+      "prompts": "Goliath, Philistine giant, towering height, bronze armor, menacing gaze, powerful physique, realistic 2D storybook style",
+      "animation_timeline": {
+        "root_paused": true,
+        "scenes": [
+          {
+            "name": "goliath-intro",
+            "data_start": 120,
+            "data_duration": 120,
+            "action": "character_introduction"
+          }
+        ]
+      },
+      "data_attributes": {
+        "data-start": 120,
+        "data-duration": 120,
+        "class": "clip"
+      }
+    }
+  ],
+  "root_timeline": {
+    "paused": true,
+    "total_duration": 300
+  },
+  "style_guidelines": {
+    "style": "2D animated storybook",
+    "color_palette": {
+      "primary": "#2D5A27",
+      "secondary": "#8B5A2B",
+      "accent": "#E3C9A0"
+    },
+    "animation_guidelines": {
+      "character_animation": " GSAP timeline, ease-out quadratics",
+      "scene_transitions": "fade and slide",
+      "caption_style": "simple text blocks with data-start/duration"
+    }
+  }
+}

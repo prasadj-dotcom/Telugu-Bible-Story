@@ -1,0 +1,65 @@
+[
+  {
+    "name": "David",
+    "role": "Young shepherd, future king",
+    "visual_appearance": {
+      "hair": "Reddish-brown, short cropped",
+      "build": "Slender, athletic from shepherding",
+      "clothing": "Simple shepherd tunic, often wool-dyed",
+      "age": "Teenager/young adult"
+    },
+    "voice characteristics": {
+      "telugu_voice_id": "te-IN-XiaoxiaoNeural",
+      "personality": "Modest, courageous, faithful",
+      "rate": "+5%",
+      "pitch": "-10Hz"
+    },
+    "character_arc": {
+      "initial": "Faithful shepherd with simple faith",
+      "transform": "Learns trust in divine deliverance",
+      "final": "Confident leader anointed as king"
+    }
+  },
+  {
+    "name": "Goliath",
+    "role": "Philistine champion",
+    "visual_appearance": {
+      "height": "Over 9 feet tall",
+      "build": "Massive, armored warrior",
+      "clothing": "Bronze scale armor, helmet with plume",
+      "age": "Adult, prime warrior"
+    },
+    "voice characteristics": {
+      "telugu_voice_id": "te-IN-SwaraJyotiNeural",
+      "personality": "Arrogant, booming, intimidating",
+      "rate": "+0%",
+      "pitch": "+0Hz"
+    },
+    "character_arc": {
+      "initial": "Proud challenger defying Israel",
+      "transform": "Defeated by faith and sling",
+      "final": "Fallen warrior, story of underdog triumph"
+    }
+  },
+  {
+    "name": "King Saul",
+    "role": "Israel's king, struggling with faith",
+    "visual_appearance": {
+      "hair": "Balding, graying hair",
+      "build": "Medium build, royal robes",
+      "clothing": "Royal mantle, turquoise accents",
+      "age": "Middle-aged to elderly"
+    },
+    "voice characteristics": {
+      "telugu_voice_id": "te-IN-SwaraJyotiNeural",
+      "personality": "Weary, conflicted, human",
+      "rate": "+0%",
+      "pitch": "-10Hz"
+    },
+    "character_arc": {
+      "initial": "King focused on military victory",
+      "transform": "Recognizes true power of faith",
+      "final": "Acknowledges David's anointing"
+    }
+  }
+]

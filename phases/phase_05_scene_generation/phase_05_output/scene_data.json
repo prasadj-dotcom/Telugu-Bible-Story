@@ -1,0 +1,75 @@
+{
+  "story_name": "David and Goliath",
+  "scenes": [
+    {
+      "number": 1,
+      "title": "Opening - Shepherd's Field",
+      "setting": "Green hills of Judea, morning light",
+      "characters": [
+        "David"
+      ],
+      "action": "David tending his father's sheep, singing praise",
+      "visual_elements": "Rolling hills, golden morning light, flock of sheep. David in simple shepherd tunic, staff in hand",
+      "dialogue": null,
+      "prompt_template": "David the shepherd in morning light, tending sheep, rolling hills of Judea, golden hour lighting, 16:9 aspect ratio, 2D animated storybook style, consistent character design, high quality animation still --no reference footage reproduction",
+      "telugu_dialogue": "పైడింగ్ ఓల secure more, ఆత్మ త్నUnover"
+    },
+    {
+      "number": 2,
+      "title": "Goliath's Challenge",
+      "setting": "Philistine valley, battle line",
+      "characters": [
+        "Goliath",
+        "Israelite soldiers"
+      ],
+      "action": "Goliath emerges to challenge the Israelites",
+      "visual_elements": "Goliath in bronze armor, towering height, Philistine valley, army formations, dust and sunlight",
+      "dialogue": null,
+      "prompt_template": "Goliath the Philistine champion in battle armor, towering height over valley, Philistine army, sunlight on bronze, 16:9 aspect ratio, 2D animated storybook style, consistent character design, high quality animation still --no reference footage reproduction",
+      "telugu_dialogue": "గోలియาต్_senditza oversized delayed"
+    },
+    {
+      "number": 3,
+      "title": "David Volunteers",
+      "setting": "King Saul's court, evening",
+      "characters": [
+        "David",
+        "King Saul"
+      ],
+      "action": "David offers to fight Goliath",
+      "visual_elements": "Royal court interior, Saul on throne, David in simple clothes, scrolls and royal furnishings",
+      "dialogue": null,
+      "prompt_template": "David presenting to King Saul in royal court, evening lighting, stone and gold furnishings, 16:9 aspect ratio, 2D animated storybook style, consistent character design, high quality animation still",
+      "telugu_dialogue": "దావీ కోస sacrified"
+    },
+    {
+      "number": 4,
+      "title": "Sling and Stone",
+      "setting": "Valley of Elah, daytime",
+      "characters": [
+        "David",
+        "Goliath"
+      ],
+      "action": "David defeats Goliath with sling and stone",
+      "visual_elements": "David aiming sling, Goliath falling, valley landscape, stone flying, dust cloud, contrast in size",
+      "dialogue": null,
+      "prompt_template": "David with sling aiming at Goliath, moment of release, Goliath falling, valley of Elah, sunlight, dust effect, 16:9 aspect ratio, 2D animated storybook style, consistent character design, high quality animation still",
+      "telugu_dialogue": "స్లింగ్壓力with, గొలియాత్ పడ frustum"
+    },
+    {
+      "number": 5,
+      "title": "Victory and Celebration",
+      "setting": "Israelite camp, evening",
+      "characters": [
+        "All characters",
+        "Israelite women"
+      ],
+      "action": "Celebration after victory, song and dance",
+      "visual_elements": "Victory procession, banners, music instruments, celebratory crowd",
+      "dialogue": null,
+      "prompt_template": "Victory celebration in Israelite camp, banners waving, musical instruments, joyful expression, 16:9 aspect ratio, 2D animated storybook style, consistent character design, high quality animation still",
+      "telugu_dialogue": "తrium judged"
+    }
+  ],
+  "instruction": "Use these prompts with image generation AI; do not reproduce reference footage"
+}

@@ -304,11 +304,15 @@ def add_hhbc_branding(video_path, output_path, audio_files=None):
         audio_input_labels.append(f"{intro_idx}:a")
 
     # Construct audio filter chain
+    # Each label in audio_input_labels is like "2:a" or "1:a" - wrap in [brackets]
+    # for proper FFmpeg filter graph syntax: [2:a][1:a]amix=...
+    labeled_audio_inputs = "".join(f"[{lbl}]" for lbl in audio_input_labels)
+
     if len(audio_input_labels) >= 2:
         # Mix all audio inputs with amix
-        # The colons in weights=1.0:1.0:1.0 are inside the filter option value,
-        # not at the top level, so this should be fine with a single -filter_complex
-        audio_filter = f"{''.join(audio_input_labels)}amix=duration=longest:weights=1.0:1.0:1.0[narration_mixed]"
+        # Use duration=longest only; let amix use default weights to avoid
+        # FFmpeg filter expression parsing issues with colons in weights values
+        audio_filter = f"{labeled_audio_inputs}amix=duration=longest[narration_mixed]"
     elif len(audio_input_labels) == 1:
         # Just trim the single audio input to total duration
         audio_filter = f"[{audio_input_labels[0]}]atrim=duration={TOTAL_VIDEO_DURATION}[audio_out]"
@@ -341,7 +345,8 @@ def add_hhbc_branding(video_path, output_path, audio_files=None):
     cmd.extend(["-map", video_out])
 
     # Audio: use the audio filter output label
-    cmd.extend(["-map", "audio_out"])
+    # The amix filter outputs as [narration_mixed] when weights are omitted
+    cmd.extend(["-map", "narration_mixed"])
 
     # Audio codec and output specs
     cmd.extend([

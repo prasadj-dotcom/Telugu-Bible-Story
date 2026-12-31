@@ -1,0 +1,13 @@
+{
+  "style": "2D animated storybook",
+  "color_palette": {
+    "primary": "#2D5A27",
+    "secondary": "#8B5A2B",
+    "accent": "#E3C9A0"
+  },
+  "animation_guidelines": {
+    "character_animation": " GSAP timeline, ease-out quadratics",
+    "scene_transitions": "fade and slide",
+    "caption_style": "simple text blocks with data-start/duration"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "character_consistency": {
+    "maintain_across_scenes": true,
+    "visual_references": "C:\\Users\\prasa\\BibleAnimationStudio\\phases\\phase_06_biblical_research\\phase_06_output\\visual_references",
+    "prompt_template": "See character_prompts.md",
+    "avoid": "Exact reproduction of reference character designs"
+  },
+  "visual_style": {
+    "primary": "2D animated storybook style",
+    "aspect_ratio": "16:9",
+    "resolution": "1920x1080",
+    "color_palette": "Warm, natural tones with divine light accents",
+    "frame_rate": "30 fps",
+    "avoid": "Realistic footage, reference reproduction"
+  },
+  "audio_style": {
+    "narration": "Telugu male voice, clear enunciation, moderate pace",
+    "music": "Inspired by biblical themes, original composition",
+    "sound_effects": "Original foley, not reproduced from reference"
+  },
+  "biblical_accuracy": {
+    "source_verses": "1 Samuel 16:1 - 17:58",
+    "key_themes": [
+      "faith",
+      "deliverance",
+      "divine perspective"
+    ],
+    "notes_file": "C:\\Users\\prasa\\BibleAnimationStudio\\phases\\phase_06_biblical_research\\phase_06_output\\research_notes.txt"
+  }
+}

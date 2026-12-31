@@ -1,0 +1,100 @@
+{
+  "david": {
+    "visual_appearance": {
+      "age": "teen/young adult",
+      "build": "slender, not muscular like warrior types",
+      "height": "average for age",
+      "hair": "dark brown, kept neat, medium length",
+      "face": "oval, gentle eyes, sincere expression",
+      "complexion": "fair to olive",
+      "clothing": "simple shepherd tunic, leather belt, wool cloak, leather sandals, carries staff",
+      "accessories": "wooden staff, shepherd's satchel, olive branch motif"
+    },
+    "character_traits": [
+      "humble, faithful, courageous, obedient to God",
+      "sees people and situations as God sees them",
+      "quick to praise, slow to retaliate",
+      "skilled with sling from shepherding days"
+    ],
+    "voice_characteristics": {
+      "language": "Telugu (native)",
+      "pace": "moderate, clear enunciation",
+      "tone": "warm, sincere, not theatrical",
+      "sample_phrases": [
+        "భగవాన్ నా భ spole",
+        "భగ bigger"
+      ]
+    },
+    "character_arc": [
+      "Introduction: Young shepherd, content in God's provision",
+      "Call: Anointed by Samuel, called to unexpected role",
+      "Trial: Faces Goliath with only faith and sling",
+      "Victory: God delivers through simple faith",
+      "Resolution: Recognized as man after God's heart, future king"
+    ],
+    "prompt_template": "David, young shepherd boy, gentle expression, dark hair, simple shepherd tunic, staff in hand, rolling hills background, 16:9 aspect ratio, 2D animated storybook style, warm lighting, character consistency model reference, --no armor, --no modern clothing, original design not from reference footage"
+  },
+  "goliath": {
+    "visual_appearance": {
+      "age": "adult, prime years",
+      "build": "massive, giant-like, over 9 feet tall",
+      "hair": "braided beard, long, flowing",
+      "face": "weathered, intimidating expression, hidden eyes",
+      "complexion": "weathered bronze",
+      "clothing": "heavy bronze armor from head to toe, helmet with visor, greaves, arm guards, large spear (weaver's beam sized)",
+      "accessories": "bronze shield, military insignia"
+    },
+    "character_traits": [
+      "proud, confident in own strength, defiant against God",
+      "represents worldly power and opposition",
+      "underestimates faith over force"
+    ],
+    "voice_characteristics": {
+      "language": "Telugu (native)",
+      "pace": "slow, deliberate, deep resonance",
+      "tone": "booming, authoritative, challenging",
+      "sample_phrases": [
+        "ఎఫsudoku"
+      ]
+    },
+    "character_arc": [
+      "Introduction: Giant champion, invincible in own eyes",
+      "Challenge: Defies armies of Israel, dares anyone",
+      "Confrontation: Meets David, underestimates faith",
+      "Defeat: Stone to forehead, fallen giant",
+      "Resolution: Defeat by God, not by human might"
+    ],
+    "prompt_template": "Goliath, Philistine giant, massive bronze armor, helmet with visor, flowing beard, towering height, valley of Elah, 16:9 aspect ratio, 2D animated storybook style, dramatic lighting, character consistency model reference, --no facial features visible under helmets, original design not from reference footage"
+  },
+  "samuel": {
+    "visual_appearance": {
+      "age": "elder, mature",
+      "build": "stately, not heavy",
+      "hair": "white, trimmed, biblical priestly style",
+      "face": "kind but serious, wise eyes",
+      "complexion": "weathered",
+      "clothing": "priestly robes, ephod, sandals, carries oil horn",
+      "accessories": "oil horn, sacred staff, stone tablets"
+    },
+    "character_traits": [
+      "obedient to God's voice, discerning spirit",
+      "anoints according to God's choice, not human",
+      "faithful servant, prophetic precision"
+    ],
+    "voice_characteristics": {
+      "language": "Telugu (native)",
+      "pace": "slow, deliberate, reverent",
+      "tone": "earnest, God-fearing, authoritative yet gentle",
+      "sample_phrases": [
+        "భగవాన్ ఎంచుకోయেছে"
+      ]
+    },
+    "character_arc": [
+      "Introduction: Hearing God's call in quiet moment",
+      "Action: Anoints David, follows divine guidance",
+      "Transition: Supports new king, steps back",
+      "Resolution: Faithful to God's plan, finished course"
+    ],
+    "prompt_template": "Samuel, elderly prophet, priestly robes, oil horn in hand, kind wise expression, 16:9 aspect ratio, 2D animated storybook style, warm lighting, consistency reference, --no modern clothing, original design"
+  }
+}

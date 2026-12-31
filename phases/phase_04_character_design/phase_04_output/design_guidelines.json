@@ -1,0 +1,16 @@
+{
+  "consistency_rules": [
+    "Maintain same facial geometry across all scenes for each character",
+    "Use consistent color palette for each character's clothing",
+    "Hair and distinguishing features must match model sheet",
+    "Lighting should be consistent with scene mood, not reference footage",
+    "Do NOT reproduce exact character designs from reference video"
+  ],
+  "voice_guidelines": {
+    "telugu_narration": "Use native Telugu voices only",
+    "consistent_voice_id_per_character": true,
+    "rate_and_pitch": "Keep consistent per character across all scenes",
+    "emotional_variation": "Allowed within character voice profile"
+  },
+  "prompt_template": "{name}, {description}, {style}, 16:9 ratio, consistent character design, high quality animation still"
+}
