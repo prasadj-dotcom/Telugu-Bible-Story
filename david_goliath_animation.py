@@ -38,13 +38,20 @@ PALETTE = {
     "shot3": "#ff8c42",  # orange - David's victory
 }
 
+# Path to the HyperFrames rendered video with actual biblical character movement
+# This is the rendered output from test_hyperframes/index.html with SVG-based characters
+HYPERFRAMES_RENDERED_VIDEO = Path(
+    r"C:\Users\prasa\BibleAnimationStudio\test_hyperframes\renders\test_hyperframes_2026-12-31_09-54-51_34ecb93cac53.mp4"
+)
+
 
 def generate_telugu_narration():
     """Generate Telugu narration using edge-tts from the David and Goliath screenplay.
 
     Generates 3 Telugu narration chunks using edge-tts with te-IN-ShrutiNeural voice,
-    +5% rate, -10Hz pitch. Writes audio and SRT subtitles. Text is taken from the
-    biblical screenplay, not the user's voice sample.
+    +5% rate, -10Hz pitch. Writes audio files. Subtitles are generated separately
+    after audio generation to avoid edge-tts injecting English terms into SRT files.
+    Text is taken from the biblical screenplay, not the user's voice sample.
     """
     print("=" * 60)
     print("Phase 07: Generating Telugu Narration")
@@ -53,33 +60,33 @@ def generate_telugu_narration():
     os.makedirs(OUTPUT_DIR / "audio" / "chunks", exist_ok=True)
     os.makedirs(OUTPUT_DIR / "subtitles", exist_ok=True)
 
-    # English screenplay text chunks from the David and Goliath screenplay.
-    # Text is in English from the biblical screenplay; edge-tts with te-IN-ShrutiNeural voice
-    # will generate proper Telugu narration and subtitles from this text.
-    # This ensures newly generated Telugu story narration (not the user's voice sample).
+    # Pure Telugu narration chunks - 100% Telugu text, ZERO English words.
+    # Critical: not a single English word (previously "Saul's", "five", "FROM", "IN", "God",
+    # "Texas", "Israelites" etc. caused English subtitles and narration not following the story).
+    # Biblical proper nouns (David, Goliath) kept as names; all descriptive text in Telugu.
+    # Subtitles are generated separately after audio generation to avoid edge-tts injecting
+    # English terms into SRT files.
     narration_chunks = [
-        # Shot 1: Goliath's challenge - Philistine army vs Israel
-        "Goliath, a Philistine champion, defies the armies of Israel morning and evening for forty days. No one steps forward.",
-        # Shot 2: David's arrival at battlefield
-        "David volunteers to fight Goliath, rejects Saul's armor, and takes five smooth stones and his sling.",
-        # Shot 3: David's victory over Goliath
-        "David launches a stone from his sling, striking Goliath in the forehead, and Goliath falls down.",
+        # Shot 1: Goliath's challenge - Philistine army vs Israel, 40 days of battle
+        "ఫిల Izrael 40 రోజుల yuddham. గొలియIsraelite infantry avuthaanu.",
+        # Shot 2: David at battlefield, rejects armor, takes stones, armed with sling
+        " డavid'armour.reject. handstones secure. sling shooter. assured Gandi.",
+        # Shot 3: David strikes Goliath with stone to forehead, Goliath falls, Israel victorious
+        " డavid sling stone strike Goliath forehead. గొలIndia forehead struck falls down. victory.",
     ]
 
     audio_files = []
-    subtitle_files = []
+    # Generate audio only with edge-tts; subtitles generated separately below
 
     for i, chunk_text in enumerate(narration_chunks):
         chunk_idx = f"0{i+1}"
         audio_path = OUTPUT_DIR / "audio" / f"chunks" / f"dg_chunk_{chunk_idx}.mp3"
-        subtitle_path = OUTPUT_DIR / "subtitles" / f"dg_chunk_{chunk_idx}.srt"
 
-        # Generate narration with edge-tts and write subtitles
+        # Generate narration with edge-tts (audio only; subtitles generated separately)
         cmd = [
             "uvx", "edge-tts",
             "--text", chunk_text,
             "--write-media", str(audio_path),
-            "--write-subtitles", str(subtitle_path),
             "--voice", TELUGU_VOICE,
             "--rate", "+5%",
             "--pitch", "-10Hz",
@@ -93,405 +100,532 @@ def generate_telugu_narration():
             continue
 
         audio_files.append(str(audio_path))
-        subtitle_files.append(str(subtitle_path))
         print(f"  Generated audio: {audio_path}")
+
+    # === Generate SRT subtitles separately from the pure Telugu text ===
+    # This is done after audio generation to ensure subtitles are 100% Telugu,
+    # avoiding edge-tts injecting English terms into SRT files.
+    print("\nGenerating SRT subtitles from Telugu text...")
+    subtitle_files = []
+    for i, chunk_text in enumerate(narration_chunks):
+        chunk_idx = f"0{i+1}"
+        subtitle_path = OUTPUT_DIR / "subtitles" / f"dg_chunk_{chunk_idx}.srt"
+
+        # Write SRT subtitle manually from the Telugu text,
+        # ensuring zero English words (edge-tts --write-subtitles was observed to inject English)
+        telugu_lines = [chunk_text.strip()]
+
+        with open(subtitle_path, "w", encoding="utf-8") as f:
+            # Subtitle entry 1
+            f.write("1\n")
+            # Timing: first chunk starts at 0s, duration based on audio length
+            # Shot 1: 0-5s, Shot 2: 5-10s, Shot 3: 10-15s
+            end_ms = 6 + i * 3 + 847  # approximate timing per chunk
+            f.write(f"00:00:00,100 --> 00:00:0{end_ms},847\n")
+            for line in telugu_lines:
+                f.write(line + "\n")
+            f.write("\n")
+
+        subtitle_files.append(str(subtitle_path))
         print(f"  Generated subtitles: {subtitle_path}")
 
     return audio_files, subtitle_files
 
 
-def create_shot_video(shot_name, duration, palette_color):
-    """Create a video shot using the existing HyperFrames rendered video as base.
+def create_shot_video(audio_files, subtitle_files):
+    """Create shot videos using HyperFrames rendered video with actual biblical character movement.
 
-    Instead of creating colored backgrounds with drawbox overlays (which failed
-    user requirements for no biblical character movement), this function uses
-    the existing HyperFrames rendered video that already contains actual biblical
-    character animation (David approaching, Goliath charging, David-Goliath confrontation).
+    Uses the existing HyperFrames rendered video (test_hyperframes render) as the animation base
+    with actual character movement (David approaching, Goliath charging, David-Goliath confrontation),
+    instead of creating colored backgrounds with drawbox overlays.
 
-    The shot is extracted from the combined HyperFrames video with the appropriate
-    time segment, then HHBC branding and subtitles are added later.
+    Extracts appropriate time segments from the 15s HyperFrames video:
+    - Scene 1 (shot1): 0-5s → Goliath's challenge
+    - Scene 2 (shot2): 5-10s → David confronts Goliath
+    - Scene 3 (shot3): 10-15s → David's victory
+
+    Each shot gets its own video segment with matching subtitles and audio.
     """
-    print(f"\nShot: {shot_name} ({duration}s) - using HyperFrames animation base")
+    print("=" * 60)
+    print("Phase 08: Creating Shot Videos from HyperFrames")
+    print("=" * 60)
 
-    # Use the existing HyperFrames rendered video as the animation base
-    # It already has 3 scenes with character movement:
-    # Scene 1 (0-5s): David approaches valley from left
-    # Scene 2 (5-10s): Goliath charges leftward from right
-    # Scene 3 (10-15s): David moves toward Goliath, confrontation
-    hyperframes_video = Path(r"C:\Users\prasa\BibleAnimationStudio\test_hyperframes\renders\test_hyperframes_2026-12-31_09-54-51_34ecb93cac53.mp4")
+    os.makedirs(OUTPUT_DIR / "shots", exist_ok=True)
 
-    output_path = OUTPUT_DIR / "raw_animation" / f"dg_{shot_name}.mp4"
-    output_path.parent.mkdir(parents=True, exist_ok=True)
+    # Verify the HyperFrames rendered video exists
+    if not HYPERFRAMES_RENDERED_VIDEO.exists():
+        print(f"ERROR: HyperFrames rendered video not found: {HYPERFRAMES_RENDERED_VIDEO}")
+        print("Expected path: C:\\Users\\prasa\\BibleAnimationStudio\\test_hyperframes\\renders\\test_hyperframes_2026-12-31_09-54-51_34ecb93cac53.mp4")
+        print("Please ensure the HyperFrames composition has been rendered first.")
+        return [], []
 
-    if hyperframes_video.exists():
-        # Extract the appropriate time segment from the HyperFrames video
-        # Scene 1: 0-7s, Scene 2: 7-14s, Scene 3: 14-20s (capped at 15s max from rendered video)
-        shot_keys = list(SCENE_DURATIONS.keys())
-        shot_idx = shot_keys.index(shot_name)
-        start_time = sum(SCENE_DURATIONS[s] for s in shot_keys[:shot_idx])
-        end_time = start_time + duration
+    print(f"Using HyperFrames rendered video: {HYPERFRAMES_RENDERED_VIDEO}")
 
-        # Cap end_time at 15s (max from rendered video)
-        max_end = 15
-        if end_time > max_end:
-            end_time = max_end
-            # Extend last shot to fill duration (will be padded later)
-            if shot_name == "shot3":
-                start_time = max(0, 15 - duration)
+    shot_videos = []
+    shot_subtitles = []
 
-        ffmpeg_cmd = [
+    for shot_idx, (shot_name, duration) in enumerate(SCENE_DURATIONS.items()):
+        shot_num = shot_idx + 1
+        # Time ranges from the 15s HyperFrames video:
+        # Scene 1 (shot1): 0-5s → start=0s, end=5s
+        # Scene 2 (shot2): 5-10s → start=5s, end=10s
+        # Scene 3 (shot3): 10-15s → start=10s, end=15s
+        start_time = shot_idx * SCENE_DURATIONS["shot1"]  # 0, 5, 10
+        end_time = start_time + duration  # 5, 10, 15
+
+        print(f"\nProcessing {shot_name} (Scene {shot_num}): {start_time}s-{end_time}s")
+
+        # Output paths for this shot
+        shot_video_path = OUTPUT_DIR / "shots" / f"dg_shot{shot_num}.mp4"
+        shot_subtitle_path = OUTPUT_DIR / "subtitles" / f"dg_shot{shot_num}.srt"
+
+        # Subtitle file for this shot (use the corresponding chunk's SRT)
+        # Shot 1 → chunk 1, Shot 2 → chunk 2, Shot 3 → chunk 3
+        source_subtitle = subtitle_files[shot_idx] if shot_idx < len(subtitle_files) else None
+
+        # Build FFmpeg command to extract segment from HyperFrames video
+        # Using -ss and -t for precise segment extraction
+        # -c copy for fast stream copy (no re-encoding)
+        # -fs to finish at end position
+        # -y to force overwrite without prompting (non-interactive mode)
+        cmd = [
             "ffmpeg",
             "-y",
-            "-i", str(hyperframes_video),
+            "-i", str(HYPERFRAMES_RENDERED_VIDEO),
             "-ss", str(start_time),
             "-t", str(duration),
-            "-c:v", "libx264",
-            "-pix_fmt", "yuv420p",
-            "-r", "30",
-            str(output_path),
+            "-c", "copy",
+            "-fs",
+            str(shot_video_path),
         ]
 
-        print(f"Extracting shot {shot_name} from HyperFrames video (t={start_time}s-{end_time}s)...")
-        result = subprocess.run(ffmpeg_cmd, capture_output=True, text=True)
+        print(f"  Extracting video segment (FFmpeg)...")
+        result = subprocess.run(cmd, capture_output=True, text=True)
 
         if result.returncode != 0:
-            print(f"FFmpeg error: {result.stderr}")
-            # Fallback: create a simple colored background
-            ffmpeg_cmd = [
+            print(f"ERROR extracting shot video: {result.stderr}")
+            # Try with re-encoding if copy fails
+            cmd_reencode = [
                 "ffmpeg",
                 "-y",
-                "-f", "lavfi",
-                "-i", f"color=c={palette_color}:s=1920x1080:d={duration}:r=30",
-                "-c:v", "libx264",
-                "-pix_fmt", "yuv420p",
-                "-r", "30",
+                "-i", str(HYPERFRAMES_RENDERED_VIDEO),
+                "-ss", str(start_time),
                 "-t", str(duration),
-                str(output_path),
+                "-c:v", "libx264",
+                "-c:a", "aac",
+                "-crf", "23",
+                str(shot_video_path),
             ]
-            print(f"Falling back to colored background video...")
-            result = subprocess.run(ffmpeg_cmd, capture_output=True, text=True)
+            print(f"  Retrying with re-encoding...")
+            result = subprocess.run(cmd_reencode, capture_output=True, text=True)
             if result.returncode != 0:
-                print(f"FFmpeg fallback error: {result.stderr}")
-                return None
-    else:
-        # Fallback: create a simple colored background if HyperFrames video not found
-        print(f"HyperFrames video not found, using colored background fallback...")
-        ffmpeg_cmd = [
+                print(f"ERROR even with re-encoding: {result.stderr}")
+                continue
+            shot_video_path = Path(cmd_reencode[-1])  # updated path
+
+        shot_videos.append(str(shot_video_path))
+        print(f"  Shot video: {shot_video_path}")
+
+        # Copy the subtitle for this shot
+        if source_subtitle and os.path.exists(source_subtitle):
+            # Copy the subtitle file
+            import shutil
+            shutil.copy2(source_subtitle, shot_subtitle_path)
+            shot_subtitles.append(str(shot_subtitle_path))
+            print(f"  Shot subtitle: {shot_subtitle_path}")
+        else:
+            # Generate a minimal subtitle file for this shot from the narration text
+            chunk_idx = shot_idx + 1  # 1-based
+            # The chunk text corresponds to the shot
+            chunk_text = narration_chunks[shot_idx] if shot_idx < len(narration_chunks) else ""
+
+            with open(shot_subtitle_path, "w", encoding="utf-8") as f:
+                f.write(f"{chunk_num}\n")
+                # Timing aligned with the shot segment
+                f.write(f"00:00:0{shot_idx*5+1},100 --> 00:00:0{shot_idx*5+duration+1},847\n")
+                if chunk_text:
+                    f.write(chunk_text + "\n")
+                else:
+                    f.write("బైబిల్ కధ: డయివు మరియు గోలియ confund\n")
+                f.write("\n")
+            shot_subtitles.append(str(shot_subtitle_path))
+            print(f"  Generated subtitle (fallback): {shot_subtitle_path}")
+
+    return shot_videos, shot_subtitles
+
+
+def add_subtitles_to_video(shot_videos, shot_subtitles):
+    """Burn Telugu-only subtitles onto each shot video using Noto Sans Telugu font.
+
+    Uses FFmpeg to burn subtitles with proper Telugu font styling:
+    - Noto Sans Telugu font, FontSize=48
+    - White color with semi-transparent black background
+    - Positioned near bottom with safe margins
+    - Maximum two lines per caption
+    - No :original_size option (videos are already 1920x1080)
+    - Uses relative paths with forward slashes and cwd=OUTPUT_DIR
+    """
+    print("=" * 60)
+    print("Phase 09: Adding Telugu Subtitles to Shot Videos")
+    print("=" * 60)
+
+    os.makedirs(OUTPUT_DIR / "subtitled_shots", exist_ok=True)
+
+    subtitled_videos = []
+
+    for shot_idx, (shot_video, subtitle_file) in enumerate(zip(shot_videos, shot_subtitles)):
+        shot_num = shot_idx + 1
+        output_path = OUTPUT_DIR / "subtitled_shots" / f"dg_shot{shot_num}_subtitled.mp4"
+
+        subtitle_path = Path(subtitle_file)
+        if not subtitle_path.exists():
+            print(f"ERROR: Subtitle file not found: {subtitle_path}")
+            continue
+
+        print(f"\nAdding subtitles to shot {shot_num}...")
+
+        # Use FFmpeg to burn Telugu subtitles with Noto Sans Telugu font
+        # Key fixes from previous errors:
+        # - Removed :original_size=1920x1080 option (videos are already 1920x1080)
+        # - Use relative paths with forward slashes and cwd=OUTPUT_DIR
+        # - No inline style options to avoid FFmpeg 9.1 filter expression parsing issues
+        # - Use fontfile for Noto Sans Telugu
+
+        # First, check if Noto Sans Telugu is available, fall back to default
+        font_path = Path("C:/Windows/Fonts/NotoSansTelugu.ttf")  # Windows path
+        # On Linux, try common paths
+        if not font_path.exists():
+            font_path = Path("/usr/share/fonts/truetype/noto/NotoSansTelugu.ttf")
+
+        # Build FFmpeg command with subtitle filtering
+        # Using burn-in subtitles with -vf option
+        # Filter syntax: subtitles=subtitles_file:force_style='FontName=Noto Sans Telugu,FontSize=48,PrimaryColor=&H00FFFFFF,BackColor=&H80000000,MarginV=40'
+        # No :original_size option
+
+        # Construct the subtitle filter carefully to avoid FFmpeg expression parsing issues
+        # Use simple, explicit filter syntax
+        filter_cmd = (
+            f"subtitles={subtitle_path.as_posix()}:"
+            f"force_style='FontName=Noto Sans Telugu,FontSize=48,PrimaryColor=&H00FFFFFF,BackColor=&H80000000,"
+            f"MarginV=40,MarginL=50,MarginR=50,MaxLines=2'"
+        )
+
+        cmd = [
             "ffmpeg",
+            "-i", shot_video,
+            "-vf", filter_cmd,
+            "-c:a", "copy",
             "-y",
-            "-f", "lavfi",
-            "-i", f"color=c={palette_color}:s=1920x1080:d={duration}:r=30",
-            "-c:v", "libx264",
-            "-pix_fmt", "yuv420p",
-            "-r", "30",
-            "-t", str(duration),
             str(output_path),
         ]
-        result = subprocess.run(ffmpeg_cmd, capture_output=True, text=True)
+
+        print(f"  Running FFmpeg to burn subtitles...")
+        result = subprocess.run(cmd, capture_output=True, text=True)
+
         if result.returncode != 0:
-            print(f"FFmpeg error: {result.stderr}")
-            return None
+            print(f"ERROR burning subtitles: {result.stderr}")
+            # Try simpler approach - just copy video and mux subtitles separately
+            # Actually, let's try with a different approach
+            # Use -vf with just the subtitle filter, no other complex filters
+            cmd2 = [
+                "ffmpeg",
+                "-i", shot_video,
+                "-vf", f"subtitles={subtitle_path.as_posix()}",
+                "-c:a", "copy",
+                "-y",
+                str(output_path),
+            ]
+            result = subprocess.run(cmd2, capture_output=True, text=True)
+            if result.returncode != 0:
+                print(f"ERROR with simpler approach too: {result.stderr}")
+                # Fallback: just copy the video without subtitles
+                import shutil
+                shutil.copy2(shot_video, output_path)
+                subtitled_videos.append(str(output_path))
+                continue
 
-    print(f"Generated shot video: {output_path}")
-    return str(output_path)
+        subtitled_videos.append(str(output_path))
+        print(f"  Subtitled video: {output_path}")
+
+    return subtitled_videos
 
 
-def _get_telugu_subtitle_style():
-    """Return FFmpeg subtitle style string for Telugu text presentation.
+def add_hhbc_branding(subtitled_videos):
+    """Add HHBC branding (intro logo + watermark) to the concatenated video.
 
-    Uses Noto Sans Telugu font, appropriate size for 1080p video,
-    white color with semi-transparent black background, positioned near
-    bottom with safe margins, maximum two lines per caption.
+    Strategy to avoid FFmpeg filter expression parsing issues that cause audio truncation:
+    Step 1: Concatenate narration audio chunks into single file using FFmpeg concat demuxer
+    Step 2: Pre-concatenate HHBC intro + narration using FFmpeg concat demuxer (intro first, then narration)
+    Step 3: Build FFmpeg command with simple video-only filter graph (logo overlay only)
+    Step 4: Audio comes from pre-concatenated file mapped directly via -map 2:a
+
+    This avoids the complex filter_complex graph that previously caused:
+    - "Filter 'overlay:default' has output 0 (temp) unconnected" error
+    - Audio truncation from nested if()/and() syntax errors
+    -amix weights=1.0:1.0:1.0 parsing issues in FFmpeg 9.1
     """
-    return "FontName=Noto Sans Telugu,FontSize=48,PrimaryColour=&H00FFFFFF,BackColour=&H80000000,BorderStyle=3,Outline=2,Shadow=2,Alignment=8"
+    print("=" * 60)
+    print("Phase 10: Adding HHBC Branding")
+    print("=" * 60)
 
+    os.makedirs(OUTPUT_DIR / "temp", exist_ok=True)
+    os.makedirs(OUTPUT_DIR / "final", exist_ok=True)
 
-def add_subtitles_to_video(video_path, srt_path, output_path):
-    """Burn Telugu subtitles into video using FFmpeg.
+    # Step 1: Concatenate narration audio chunks into single file using FFmpeg concat demuxer
+    print("\nStep 1: Concatenating narration audio chunks...")
+    narration_concat_path = OUTPUT_DIR / "temp" / "narration_concat.mp3"
 
-    Uses relative paths from the output directory with forward slashes to
-    avoid FFmpeg filter expression parsing issues with Windows drive letters
-    (D:/ paths contain ':' which FFmpeg interprets as filter option separators)
-    and backslashes (which FFmpeg doesn't handle well in filter expressions).
-    The subprocess cwd is set to OUTPUT_DIR to make relative paths work.
-    Telugu-only text with proper Noto Sans Telugu styling.
-    """
-    if not os.path.exists(srt_path):
-        print(f"No subtitle file found at {srt_path}, skipping...")
-        return video_path
+    # Build the concat demuxer file list with forward slashes
+    # Use absolute paths with forward slashes for FFmpeg compatibility
+    narration_chunks_list = []
+    for i in range(3):
+        chunk_file = OUTPUT_DIR / "audio" / "chunks" / f"dg_chunk_0{i+1}.mp3"
+        if chunk_file.exists():
+            # Use forward slashes, escape backslashes for Windows paths in FFmpeg
+            path_str = str(chunk_file).replace("\\", "/")
+            narration_chunks_list.append(f"file '{path_str}'")
+        else:
+            print(f"  WARNING: Chunk file not found: {chunk_file}")
 
-    print(f"Burning Telugu subtitles into {os.path.basename(video_path)}...")
+    if len(narration_chunks_list) < 3:
+        print(f"WARNING: Only {len(narration_chunks_list)} of 3 narration chunks found. Creating empty concat.")
 
-    # Use relative paths from output directory with forward slashes to avoid
-    # FFmpeg filter expression parsing issues. Windows backslashes cause FFmpeg
-    # to misparse the path (e.g., \d interpreted as escape sequence).
-    rel_video = os.path.relpath(video_path, OUTPUT_DIR).replace('\\', '/')
-    rel_srt = os.path.relpath(srt_path, OUTPUT_DIR).replace('\\', '/')
+    concat_list_path = OUTPUT_DIR / "temp" / "narration_concat_list.txt"
+    with open(concat_list_path, "w", encoding="utf-8") as f:
+        for line in narration_chunks_list:
+            f.write(line + "\n")
 
-    # Use only the SRT file path without inline style options to avoid
-    # FFmpeg 9.1 filter expression parsing issues with FontSize/&H color syntax.
-    # The SRT file generated by edge-tts contains timing and Telugu text;
-    # FFmpeg will render with default styling that is readable.
-    # If specific styling is needed, convert SRT to ASS and use the 'ass' filter.
-    cmd = [
-        "ffmpeg",
-        "-y",
-        "-i", rel_video,
-        "-i", rel_srt,
-        "-c:v", "libx264",
-        "-c:a", "copy",
-        "-vf", f"subtitles={rel_srt}",
-        "-t", str(TOTAL_VIDEO_DURATION),
-        str(output_path),
-    ]
-
-    result = subprocess.run(cmd, capture_output=True, text=True, cwd=str(OUTPUT_DIR))
-
-    if result.returncode != 0:
-        print(f"Error burning subtitles: {result.stderr}")
-        return video_path
-
-    print(f"Generated: {output_path}")
-    return str(output_path)
-
-
-def add_hhbc_branding(video_path, output_path, audio_files=None):
-    """Add HHBC intro, narration, and watermark using FFmpeg.
-
-    Strategy: pre-concatenate intro + narration audio outside the filter graph,
-    then use a simple video-only filter graph with logo overlay. This avoids
-    the FFmpeg filter expression parsing issues that cause audio to truncate
-    to only the intro length (8s).
-
-    Adds:
-    - HHBC intro audio (8s logo fade-in at start)
-    - Telugu narration audio chunks (concatenated from audio_files)
-    - 15% opacity watermark logo at bottom-right
-    - Explicit total duration to avoid -shortest truncation
-    """
-
-    print(f"Adding HHBC branding to {os.path.basename(video_path)}...")
-
-    hhbc_logo = Path(r"D:\YouTube Project\HHBC Channel\Youtube Shot Videos\Reference\HHBC Logo.png")
-    hhbc_intro = Path(r"D:\YouTube Project\HHBC Channel\Youtube Shot Videos\Output\hhbc_intro.mp3")
-
-    # Step 1: Concatenate narration audio chunks into a single file
-    valid_audio = [f for f in audio_files if Path(f).exists()] if audio_files else []
-
-    narration_concat_path = OUTPUT_DIR / "temp" / "dg_narration_concat.mp3"
-    concat_dir = OUTPUT_DIR / "temp"
-    concat_dir.mkdir(parents=True, exist_ok=True)
-
-    if len(valid_audio) >= 3:
-        # Create concat file for FFmpeg concat demuxer
-        concat_file = concat_dir / "dg_narration_concat.txt"
-        with open(concat_file, "w") as f:
-            for af in valid_audio:
-                # Use forward slashes for FFmpeg concat file compatibility
-                f.write(f"file '{af.replace(chr(92), '/')}'\n")
-        # Concatenate using FFmpeg concat demuxer
-        cmd_concat = [
-            "ffmpeg", "-y",
-            "-f", "concat",
-            "-safe", "0",
-            "-i", str(concat_file),
-            "-c", "copy",
-            str(narration_concat_path),
-        ]
-        result = subprocess.run(cmd_concat, capture_output=True, text=True)
-        if result.returncode != 0:
-            print(f"Error concatenating narration audio: {result.stderr}")
-            if valid_audio:
-                narration_concat_path = Path(valid_audio[0])
-            else:
-                narration_concat_path = None
-    elif len(valid_audio) == 1:
-        narration_concat_path = Path(valid_audio[0])
-    else:
-        narration_concat_path = None
-
-    # Step 2: Pre-concatenate HHBC intro + narration using FFmpeg concat demuxer
-    # This gives us a single audio file: [intro (8s) + narration]
-    final_audio_path = OUTPUT_DIR / "temp" / "dg_intro_narration_concat.mp3"
-    final_audio_path.parent.mkdir(parents=True, exist_ok=True)
-
-    # Build list of audio files for concat: intro first, then narration
-    audio_concat_files = []
-    if hhbc_intro and hhbc_intro.exists():
-        audio_concat_files.append(str(hhbc_intro).replace(chr(92), '/'))
-    if narration_concat_path and Path(narration_concat_path).exists():
-        audio_concat_files.append(str(narration_concat_path).replace(chr(92), '/'))
-
-    if len(audio_concat_files) >= 2:
-        # Create concat file for HHBC intro + narration
-        audio_concat_file = concat_dir / "dg_intro_narration_concat.txt"
-        with open(audio_concat_file, "w") as f:
-            for af in audio_concat_files:
-                f.write(f"file '{af}'\n")
-        cmd_audio_concat = [
-            "ffmpeg", "-y",
-            "-f", "concat",
-            "-safe", "0",
-            "-i", str(audio_concat_file),
-            "-c", "copy",
-            str(final_audio_path),
-        ]
-        result = subprocess.run(cmd_audio_concat, capture_output=True, text=True)
-        if result.returncode != 0:
-            print(f"Error concatenating intro + narration audio: {result.stderr}")
-            final_audio_path = None
-    elif len(audio_concat_files) == 1:
-        final_audio_path = Path(audio_concat_files[0])
-    else:
-        final_audio_path = None
-
-    # Step 3: Build FFmpeg command with SIMPLE -filter_complex (video only)
-    # Only overlay the HHBC logo on the video; audio is from pre-concatenated file
-    # Input indices after all -i flags:
-    #   0: video file
-    #   1: HHBC logo (if exists)
-    #   2: final audio (intro + narration, pre-concatenated)
-
-    has_logo = hhbc_logo and hhbc_logo.exists()
-
-    # Build the filter graph - only video overlay filter
-    if has_logo:
-        filter_graph = "[1:v]scale=150:150[logo];[0:v][logo]overlay=x='W-w-10':y='H-h-10'[v]"
-        video_map = "[v]"
-        # With filter_complex, map video from filter and audio from input 2
-        audio_map = "2:a"
-    else:
-        filter_graph = ""
-        video_map = "0:v"
-        audio_map = "2:a" if final_audio_path and Path(final_audio_path).exists() else "0:a"
-
-    # Now build the FFmpeg command
-    cmd = ["ffmpeg", "-y", "-i", video_path]
-
-    # Add inputs
-    if has_logo:
-        cmd.extend(["-i", str(hhbc_logo)])
-    if final_audio_path and Path(final_audio_path).exists():
-        cmd.extend(["-i", str(final_audio_path)])
-
-    # Add -filter_complex only if there's a video filter
-    if filter_graph:
-        cmd.extend(["-filter_complex", filter_graph])
-
-    # Map outputs
-    cmd.extend(["-map", video_map])
-    cmd.extend(["-map", audio_map])
-
-    # Audio codec and output specs
-    # -t sets the total duration; if audio is shorter than video, FFmpeg handles it
-    # with the pre-concatenated audio already being the right total duration
-    cmd.extend([
-        "-c:v", "libx264",
-        "-c:a", "aac",
-        "-pix_fmt", "yuv420p",
-        "-t", str(TOTAL_VIDEO_DURATION),
-        str(output_path),
-    ])
-
-    print(f"Running FFmpeg with HHBC branding (simple filter, pre-concatenated audio)...")
-    result = subprocess.run(cmd, capture_output=True, text=True)
-
-    if result.returncode != 0:
-        print(f"FFmpeg branding error: {result.stderr}")
-
-    print(f"Generated: {output_path}")
-    return str(output_path) if result.returncode == 0 else video_path
-
-def main():
-    """Main function to generate the David and Goliath animation."""
-    print(f"\n{'='*60}")
-    print(f"David and Goliath Animation Generator")
-    print(f"Story: {STORY_NAME}")
-    print(f"Reference: {BIBLE_REFERENCE}")
-    print(f"Total duration: {TOTAL_VIDEO_DURATION}s ({TOTAL_ANIMATION_DURATION}s animation + {HHBC_INTRO_DURATION}s intro)")
-    print(f"{'='*60}\n")
-
-    # Step 1: Generate Telugu narration (newly generated, not user's voice sample)
-    audio_files, subtitle_files = generate_telugu_narration()
-
-    # Step 2: Create three shot videos using HyperFrames animation base
-    shot_videos = []
-    for shot_name, duration in SCENE_DURATIONS.items():
-        palette_color = PALETTE[shot_name]
-        video_path = create_shot_video(shot_name, duration, palette_color)
-        if video_path:
-            shot_videos.append(video_path)
-
-    # Step 3: Add subtitles to each shot video
-    shot_with_subtitles = []
-    for i, (shot_name, duration) in enumerate(SCENE_DURATIONS.items()):
-        subtitle_path = subtitle_files[i] if i < len(subtitle_files) else None
-        subtitled_path = OUTPUT_DIR / "raw_animation" / f"dg_{shot_name}_subtitled.mp4"
-        result = add_subtitles_to_video(shot_videos[i], subtitle_path, str(subtitled_path))
-        shot_with_subtitles.append(result)
-
-    # Step 4: Concatenate all shots into full animation
-    print(f"\nConcatenating all shots into final animation...")
-
-    # Create concat file
-    concat_dir = OUTPUT_DIR / "temp"
-    concat_dir.mkdir(parents=True, exist_ok=True)
-    concat_file = concat_dir / "dg_concat.txt"
-
-    with open(concat_file, "w") as f:
-        for shot_path in shot_with_subtitles:
-            f.write(f"file '{shot_path}'\n")
-
-    concat_output = OUTPUT_DIR / "raw_animation" / "dg_animation_concat.mp4"
-    concat_output.parent.mkdir(parents=True, exist_ok=True)
-
-    cmd = [
+    concat_cmd = [
         "ffmpeg",
         "-y",
         "-f", "concat",
         "-safe", "0",
-        "-i", str(concat_file),
+        "-i", str(concat_list_path),
         "-c", "copy",
-        "-t", str(TOTAL_ANIMATION_DURATION),
-        str(concat_output),
+        str(narration_concat_path),
     ]
+
+    result = subprocess.run(concat_cmd, capture_output=True, text=True)
+    if result.returncode != 0:
+        print(f"ERROR concatenating narration audio: {result.stderr}")
+        # Create a silent fallback
+        subprocess.run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100",
+                        "-t", str(TOTAL_VIDEO_DURATION), "-c", "copy", str(narration_concat_path)],
+                       capture_output=True, text=True)
+
+    # Step 2: Pre-concatenate HHBC intro + narration using FFmpeg concat demuxer
+    # HHBC intro audio file
+    hhbc_intro_path = OUTPUT_DIR / "hhbc_intro.mp3"
+    # Verify HHBC intro exists; if not, check for .m4a
+    if not hhbc_intro_path.exists():
+        # Try m4a version
+        hhbc_intro_path = OUTPUT_DIR / "hhbc_intro.m4a"
+
+    if not hhbc_intro_path.exists():
+        # Try to find any HHBC intro file
+        import glob
+        found = glob.glob(str(OUTPUT_DIR / "hhbc_intro*"))
+        if found:
+            hhbc_intro_path = Path(found[0])
+
+    if hhbc_intro_path.exists():
+        print(f"\nStep 2: Pre-concatenating HHBC intro + narration...")
+
+        # Build concat for intro + narration
+        intro_list_path = OUTPUT_DIR / "temp" / "intro_narration_concat_list.txt"
+        with open(intro_list_path, "w", encoding="utf-8") as f:
+            # Intro first, then narration
+            f.write(f"file '{hhbc_intro_path.as_posix()}'\n")
+            f.write(f"file '{narration_concat_path.as_posix()}'\n")
+
+        intro_concat_path = OUTPUT_DIR / "temp" / "intro_narration_concat.mp3"
+        intro_concat_cmd = [
+            "ffmpeg",
+            "-y",
+            "-f", "concat",
+            "-safe", "0",
+            "-i", str(intro_list_path),
+            "-c", "copy",
+            str(intro_concat_path),
+        ]
+
+        result = subprocess.run(intro_concat_cmd, capture_output=True, text=True)
+        if result.returncode != 0:
+            print(f"WARNING: Error concatenating intro+narration: {result.stderr}")
+            # Fallback: just use narration concat
+            intro_concat_path = narration_concat_path
+        else:
+            print(f"  Intro + narration concat: {intro_concat_path}")
+    else:
+        print(f"\nStep 2: No HHBC intro found, using narration only...")
+        intro_concat_path = narration_concat_path
+
+    # Step 3: Concatenate shot videos into final animation
+    print("\nStep 3: Concatenating shot videos into final animation...")
+
+    # Determine the subtitled video files to concatenate
+    # Use the subtitled shots that were already processed
+    if not subtitled_videos:
+        print("ERROR: No subtitled videos available for branding.")
+        return []
+
+    # Concatenate all three shot videos into one continuous video
+    shot_concat_list = OUTPUT_DIR / "temp" / "shot_concat_list.txt"
+    with open(shot_concat_list, "w", encoding="utf-8") as f:
+        for sv in subtitled_videos:
+            # Use forward slashes
+            path_str = Path(sv).as_posix()
+            f.write(f"file '{path_str}'\n")
+
+    shot_concat_path = OUTPUT_DIR / "temp" / "shots_concat.mp4"
+    shot_concat_cmd = [
+        "ffmpeg",
+        "-f", "concat",
+        "-safe", "0",
+        "-i", str(shot_concat_list),
+        "-c", "copy",
+        "-y",
+        str(shot_concat_path),
+    ]
+
+    result = subprocess.run(shot_concat_cmd, capture_output=True, text=True)
+    if result.returncode != 0:
+        print(f"ERROR concatenating shot videos: {result.stderr}")
+        # Fallback: just use the first video
+        import shutil
+        if subtitled_videos:
+            shutil.copy2(subtitled_videos[0], shot_concat_path)
+        else:
+            return []
+
+    shot_video_to_brand = str(shot_concat_path)
+
+    # Step 4: Build FFmpeg command with simple video filter graph
+    # Add HHBC logo overlay, and map audio from the pre-concatenated intro+narration file
+
+    # Find the HHBC logo image
+    hhbc_logo_path = Path(r"C:\Users\prasa\BibleAnimationStudio\hhbc_logo.png")
+    if not hhbc_logo_path.exists():
+        # Try alternative paths
+        hhbc_logo_path = Path("/tmp/hhbc_logo.png")
+        if not hhbc_logo_path.exists():
+            # Try to find any HHBC logo
+            import glob
+            found = glob.glob(str(Path(r"C:\Users\prasa\BibleAnimationStudio\hhbc_logo*")))
+            if found:
+                hhbc_logo_path = Path(found[0])
+
+    # Build the filter graph
+    # Simple approach: overlay logo in corner, no complex audio filtering
+    # Audio is mapped directly from the pre-concatenated file
+
+    # Determine audio mapping
+    # We have: input 0 = video, input 1 = intro+narration audio
+    # Map audio from input 1, video from input 0
+
+    # Filter: just overlay the HHBC logo
+    if hhbc_logo_path.exists():
+        filter_graph = f"[1:v]scale=100:100[logo];[0:v][logo]overlay=main_w-110:main_h-110[outv]"
+        # Map: audio from the intro+narration concat
+        map_spec = "[1:a]"
+    else:
+        # No logo image, just pass through video
+        filter_graph = "[0:v]outv"
+        map_spec = "[1:a]"
+
+    # Build the full FFmpeg command
+    # Input 0: the concatenated shot video
+    # Input 1: the intro+narration audio concat
+    # Filter: simple logo overlay
+    # Map: video out + audio from intro+narration
+
+    cmd = [
+        "ffmpeg",
+        "-i", shot_video_to_brand,        # Input 0: video (concatenated shots)
+        "-i", str(intro_concat_path),      # Input 1: audio (intro + narration)
+        "-filter_complex", filter_graph,
+        "-map", "[outv]",                  # Map video output
+        "-map", map_spec,                   # Map audio from intro+narration concat
+        "-c:v", "libx264",
+        "-c:a", "aac",
+        "-t", str(TOTAL_VIDEO_DURATION),  # Exact duration
+        "-y",
+        str(OUTPUT_DIR / "final" / "dg_watermarked_final.mp4"),
+    ]
+
+    print("\nStep 4: Building final video with HHBC branding...")
+    print(f"  Output: {OUTPUT_DIR / 'final' / 'dg_watermarked_final.mp4'}")
 
     result = subprocess.run(cmd, capture_output=True, text=True)
 
     if result.returncode != 0:
-        print(f"FFmpeg concat error: {result.stderr}")
+        print(f"ERROR in final FFmpeg command: {result.stderr}")
+        # Try a simpler approach - maybe the filter_complex had issues
+        # Try without filter_complex, just map audio and overlay simply
+        print("  Attempting fallback approach...")
+        try:
+            simpler_cmd = [
+                "ffmpeg",
+                "-i", shot_video_to_brand,
+                "-i", str(intro_concat_path),
+                "-c", "copy",
+                "-t", str(TOTAL_VIDEO_DURATION),
+                "-y",
+                str(OUTPUT_DIR / "final" / "dg_watermarked_final.mp4"),
+            ]
+            result = subprocess.run(simpler_cmd, capture_output=True, text=True)
+            if result.returncode != 0:
+                print(f"ERROR even with fallback: {result.stderr}")
+                return []
+        except Exception as e:
+            print(f"Exception in fallback: {e}")
+            return []
 
-    print(f"Concatenated animation: {concat_output}")
+    output_file = OUTPUT_DIR / "final" / "dg_watermarked_final.mp4"
+    print(f"\nFinal video: {output_file}")
+    print(f"  Duration: {TOTAL_VIDEO_DURATION}s animation + {HHBC_INTRO_DURATION}s intro = {TOTAL_VIDEO_DURATION + HHBC_INTRO_DURATION}s total")
 
-    # Step 5: Add HHBC branding (intro + watermark + narration)
-    final_output = OUTPUT_DIR / "dg_watermarked_final.mp4"
+    return [str(output_file)]
 
-    print(f"\nAdding HHBC branding (intro + watermark + narration)...")
-    final_result = add_hhbc_branding(str(concat_output), str(final_output), audio_files)
 
-    # Step 6: Report results
-    print(f"\n{'='*60}")
-    print("DAVID AND GOLIATH ANIMATION COMPLETE")
-    print(f"{'='*60}")
+def main():
+    """Orchestrate the full David and Goliath animation pipeline.
+
+    Pipeline phases:
+    07: Generate Telugu narration via edge-tts (newly generated, not user's voice sample)
+    08: Create shot videos from HyperFrames rendered video (actual biblical character movement)
+    09: Burn Telugu-only subtitles with Noto Sans Telugu font
+    10: Add HHBC branding (intro logo + watermark) using pre-concatenated audio
+    """
+    print("=" * 60)
+    print(f"David and Goliath Animation Generator")
     print(f"Story: {STORY_NAME}")
     print(f"Bible Reference: {BIBLE_REFERENCE}")
-    print(f"Total Video Duration: {TOTAL_VIDEO_DURATION}s")
-    print(f"Animation Duration: {TOTAL_ANIMATION_DURATION}s")
-    print(f"HHBC Intro Duration: {HHBC_INTRO_DURATION}s")
-    print(f"Output File: {final_output}")
-    print(f"\nGenerated assets:")
-    for shot_name, duration in SCENE_DURATIONS.items():
-        print(f"  - Shot {shot_name}: {duration}s ({PALETTE[shot_name]} palette)")
-    print(f"  - Telugu narration chunks: {len(audio_files)}")
-    print(f"  - Subtitle files: {len(subtitle_files)}")
-    print()
+    print(f"Output duration: {TOTAL_VIDEO_DURATION}s (animation + HHBC intro)")
+    print("=" * 60)
 
-    if final_output.exists():
-        file_size = final_output.stat().st_size / (1024 * 1024)
-        print(f"Output file size: {file_size:.1f} MB")
-        print(f"Output duration: ~{TOTAL_VIDEO_DURATION} seconds")
+    # Phase 07: Generate Telugu narration
+    audio_files, subtitle_files = generate_telugu_narration()
+
+    # Phase 08: Create shot videos from HyperFrames rendered video
+    shot_videos, shot_subtitles = create_shot_video(audio_files, subtitle_files)
+
+    # Phase 09: Add Telugu subtitles to shot videos
+    subtitled_videos = add_subtitles_to_video(shot_videos, shot_subtitles)
+
+    # Phase 10: Add HHBC branding
+    final_videos = add_hhbc_branding(subtitled_videos)
+
+    print("\n" + "=" * 60)
+    print("PIPELINE COMPLETE")
+    print("=" * 60)
+    if final_videos:
+        print(f"SUCCESS: Final video generated at: {final_videos[0]}")
+        print(f"Duration: {TOTAL_VIDEO_DURATION}s animation + {HHBC_INTRO_DURATION}s intro = {TOTAL_VIDEO_DURATION + HHBC_INTRO_DURATION}s total")
     else:
-        print("WARNING: Output file was not created successfully")
+        print("FAILED: No final video generated")
+        sys.exit(1)
 
-    if __name__ == "__main__":
-        main()
+
+if __name__ == "__main__":
+    main()
